@@ -30,8 +30,9 @@ const UserSchema = new mongoose.Schema(
       default: "user",
     },
     createdBy: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
+      type: String,
+      trim: true,
+      required: [true, "Created by is required"],
     },
     isActive: {
       type: Boolean,
