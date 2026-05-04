@@ -5,12 +5,13 @@ import {
   LogoutUser,
   Me,
 } from "../controller/auth.controller.js";
+import { protectedRoute } from "../middleware/auth.middleware.js";
 
 const AuthRouter = express.Router();
 
 AuthRouter.post("/login", LoginUser);
 AuthRouter.post("/register", RegisterUser);
 AuthRouter.post("/logout", LogoutUser);
-AuthRouter.get("/me", Me);
+AuthRouter.get("/me", protectedRoute, Me);
 
 export default AuthRouter;
